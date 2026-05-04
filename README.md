@@ -8,16 +8,15 @@
 ---
 
 ## 📖 1. Contexto del Caso
-[cite_start]**TechRetail** es una empresa peruana de e-commerce que enfrentaba caídas críticas durante campañas como el "Cyber Days"[cite: 6, 7]. Con pérdidas estimadas en S/. [cite_start]15,000 por hora de inactividad, se ha migrado su infraestructura a microservicios para garantizar[cite: 11, 14]:
-* [cite_start]**Escalabilidad Horizontal:** Capacidad de responder ante picos de demanda[cite: 15].
-* [cite_start]**Alta Disponibilidad:** Reinicio automático de servicios ante fallos[cite: 16].
-* [cite_start]**Balanceo de Carga:** Distribución inteligente del tráfico entre réplicas[cite: 18].
+**TechRetail** es una empresa peruana de e-commerce que enfrentaba caídas críticas durante campañas como el "Cyber Days". Con pérdidas estimadas en S/. 15,000 por hora de inactividad, se ha migrado su infraestructura a microservicios para garantizar:
+* **Escalabilidad Horizontal:** Capacidad de responder ante picos de demanda.
+* **Alta Disponibilidad:** Reinicio automático de servicios ante fallos.
+* **Balanceo de Carga:** Distribución inteligente del tráfico entre réplicas.
 
 ---
 
 ## 🏗️ 2. Arquitectura del Clúster
-[cite_start]El sistema se despliega sobre una red de tipo **Overlay** denominada `techretail_net` para permitir la comunicación segura entre nodos[cite: 33, 115].
-
+El sistema se despliega sobre una red de tipo **Overlay** denominada `techretail_net` para permitir la comunicación segura entre nodos.
 ```text
 ┌─────────────────────────────────────────────────────┐
 │             CORE DOCKER SWARM CLUSTER               │
@@ -42,13 +41,13 @@
 
 | Microservicio | Imagen Sugerida | Réplicas | Propósito |
 | :--- | :--- | :---: | :--- |
-| **Frontend** | `nginx:alpine` | 5 | [cite_start]Tienda en línea [cite: 22, 49] |
-| **Backend** | `node:18-alpine` | 2 | [cite_start]API REST y lógica de negocio [cite: 22, 50] |
-| **Database** | `mysql:8` | 1 | [cite_start]Persistencia de datos [cite: 22] |
-| **Cache** | `redis:7-alpine` | 1 | [cite_start]Rendimiento de consultas [cite: 22] |
-| **Visualizer** | `nginx:alpine`* | 1 | Monitoreo del estado del clúster [cite: 22] |
+| **Frontend** | `nginx:alpine` | 5 | Tienda en línea |
+| **Backend** | `node:18-alpine` | 2 | API REST y lógica de negocio |
+| **Database** | `mysql:8` | 1 | Persistencia de datos |
+| **Cache** | `redis:7-alpine` | 1 | Rendimiento de consultas |
+| **Visualizer** | `nginx:alpine`* | 1 | Monitoreo del estado del clúster |
 
-> **Nota:** Se utiliza `nginx:alpine` para el visualizador por compatibilidad con arquitecturas modernas[cite: 105].
+> **Nota:** Se utiliza `nginx:alpine` para el visualizador por compatibilidad con arquitecturas modernas.
 
 ---
 
@@ -80,7 +79,7 @@ docker exec -it manager docker swarm join-token worker
 docker exec -it worker1 docker swarm join --token TU_TOKEN $IP_MGR:2377
 docker exec -it worker2 docker swarm join --token TU_TOKEN $IP_MGR:2377
 
-# Gestión de credenciales sensibles (Secrets) [cite: 54, 133]
+# Gestión de credenciales sensibles (Secrets)
 docker exec -it manager sh -c "echo 'AdminPass2026' | docker secret create db_password -"
 ```
 
@@ -100,7 +99,7 @@ Para comprobar el estado de salud y escalar el frontend según la demanda:
 # Ver servicios activos
 docker exec -it manager docker stack services techretail
 
-# Escalado en caliente a 10 réplicas [cite: 141]
+# Escalado en caliente a 10 réplicas
 docker exec -it manager docker service scale techretail_frontend=10
 ```
 
@@ -123,6 +122,6 @@ docker stop manager worker1 worker2 && docker rm manager worker1 worker2
 ## 📁 Estructura del Proyecto
 ```text
 .
-├── docker-compose.yml   # Definición del Stack (Redes, Volúmenes, Secretos) [cite: 44]
+├── docker-compose.yml   # Definición del Stack (Redes, Volúmenes, Secretos)
 └── README.md            # Documentación técnica completa
 ```
